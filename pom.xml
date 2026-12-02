@@ -23,6 +23,7 @@
         <module>year2023</module>
         <module>year2024</module>
         <module>year2025</module>
+        <module>year2026</module>
     </modules>
 
     <properties>
