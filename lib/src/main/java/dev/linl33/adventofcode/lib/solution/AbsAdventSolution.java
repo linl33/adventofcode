@@ -23,6 +23,8 @@ public abstract class AbsAdventSolution<T1, T2> implements
   private final LazyConstant<ClasspathResourceIdentifier> defaultResource = LazyConstant.of(this::defaultResourceSupplier);
   private final LazyConstant<Path> defaultResourcePath = LazyConstant.of(this::defaultResourcePathSupplier);
   private final LazyConstant<SegmentAllocator> bufferAllocator = LazyConstant.of(this::bufferAllocatorSupplier);
+  private final LazyConstant<Integer> day = LazyConstant.of(this::daySupplier);
+
   private ResourceService resourceService;
 
   @Override
@@ -69,7 +71,7 @@ public abstract class AbsAdventSolution<T1, T2> implements
 
   @Override
   public int getDay() {
-    return Integer.parseInt(getClass().getSimpleName().substring(3));
+    return day.get();
   }
 
   @Override
@@ -148,5 +150,10 @@ public abstract class AbsAdventSolution<T1, T2> implements
   private SegmentAllocator bufferAllocatorSupplier() {
     var buffer = Arena.ofAuto().allocate(512 * 1024, 4 * 1024);
     return SegmentAllocator.prefixAllocator(buffer);
+  }
+
+  private int daySupplier() {
+    final var classSimpleName = getClass().getSimpleName();
+    return Integer.parseInt(classSimpleName, 3, classSimpleName.length(), 10);
   }
 }
