@@ -48,7 +48,7 @@ class AdventSolutionExtension implements ParameterResolver {
     }
 
     if (EnumMap.class.isAssignableFrom(parameterContext.getParameter().getType())) {
-      return resolveDefaultResourceMap(extensionContext);
+      return resolveDefaultResourceMap(parameterContext);
     }
 
     throw new ParameterResolutionException("Cannot resolve parameter");
@@ -61,12 +61,12 @@ class AdventSolutionExtension implements ParameterResolver {
         .orElseThrow(() -> new ParameterResolutionException("Cannot cast to AdventSolutionTest<?, ?>"));
   }
 
-  private static EnumMap<TestPart, ResourceIdentifier> resolveDefaultResourceMap(ExtensionContext extensionContext) {
-    var resourceRetrievalInstance = (AdventSolutionTest<?, ?>) extensionContext
-        .getStore(NAMESPACE)
-        .getOrComputeIfAbsent(extensionContext.getRequiredTestClass());
+  private static EnumMap<TestPart, ResourceIdentifier> resolveDefaultResourceMap(ParameterContext parameterContext) {
+    var testInstance = parameterContext.getTarget()
+        .map(o -> o instanceof AdventSolutionTest<?, ?> t ? t : null)
+        .orElseThrow(() -> new ParameterResolutionException("Cannot cast to AdventSolutionTest<?, ?>"));
 
-    return getDefaultTestResources(resourceRetrievalInstance);
+    return getDefaultTestResources(testInstance);
   }
 
   private static <T1, T2> EnumMap<TestPart, ResourceIdentifier> getDefaultTestResources(AdventSolutionTest<T1, T2> testInstance) {

@@ -40,6 +40,13 @@ public enum TestPart {
     this.displayName = displayName;
   }
 
+  public static TestPart fromSolutionPart(SolutionPart part) {
+    return switch (part) {
+      case PART_1 -> PART_1;
+      case PART_2 -> PART_2;
+    };
+  }
+
   private static SupplierWithTestCtx<URI> testSourceUriFactory(String methodName) {
     return solutionTest -> {
       try {

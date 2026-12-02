@@ -6,6 +6,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.ArgumentsProvider;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.junit.jupiter.params.support.AnnotationConsumer;
+import org.junit.jupiter.params.support.ParameterDeclarations;
 
 import java.lang.reflect.Array;
 import java.util.Arrays;
@@ -26,14 +27,18 @@ class TestCaseArgumentsProvider implements ArgumentsProvider, AnnotationConsumer
   }
 
   @Override
-  public Stream<? extends Arguments> provideArguments(ExtensionContext context) {
+  public Stream<? extends Arguments> provideArguments(ParameterDeclarations parameters, ExtensionContext context) {
     if (!AdventSolutionTest.class.isAssignableFrom(context.getRequiredTestClass())) {
       throw new ExtensionConfigurationException("Test class must implement AdventSolutionTest");
     }
 
-    var instance = (AdventSolutionTest<?, ?>) context
-        .getStore(AdventSolutionExtension.NAMESPACE)
-        .getOrComputeIfAbsent(context.getRequiredTestClass());
+    final var instance = (AdventSolutionTest<?, ?>) context
+      .getTestInstance()
+      .orElseGet(() -> (
+        context
+          .getStore(AdventSolutionExtension.NAMESPACE)
+          .computeIfAbsent(context.getRequiredTestClass())
+      ));
 
     @SuppressWarnings("unchecked")
     var extraArgIts = (Iterator<Object>[]) Arrays
