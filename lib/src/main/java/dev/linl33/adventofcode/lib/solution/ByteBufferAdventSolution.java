@@ -59,7 +59,7 @@ public interface ByteBufferAdventSolution<T1, T2> extends AdventSolution<T1, T2>
 
     var buffer = getResourceService()
       .bufferAllocator()
-      .allocate(128 * 1024)
+      .allocate(256 * 1024, 4 * 1024)
       .asByteBuffer()
       .order(ByteOrder.nativeOrder());
 
@@ -67,7 +67,7 @@ public interface ByteBufferAdventSolution<T1, T2> extends AdventSolution<T1, T2>
     return buffer
       .flip()
       .asReadOnlyBuffer()
-      .order(ByteOrder.nativeOrder());
+      .order(ByteOrder.LITTLE_ENDIAN);
   }
 
   private <A extends ByteBufferAdventSolution<T1, T2>, T> ThrowingBiFunction<A, ResourceIdentifier, T> convert(ThrowingBiFunction<A, ByteBuffer, T> orig) {
