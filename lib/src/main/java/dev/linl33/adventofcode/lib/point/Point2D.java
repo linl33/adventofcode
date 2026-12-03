@@ -1,6 +1,6 @@
 package dev.linl33.adventofcode.lib.point;
 
-public record Point2D(int x, int y) implements Point<Point2D> {
+public value record Point2D(int x, int y) implements Point<Point2D> {
   public enum Rotation {
     CW_90, CCW_90, CW_270, CCW_270, R_180
   }

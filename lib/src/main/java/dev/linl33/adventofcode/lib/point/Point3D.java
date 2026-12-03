@@ -1,6 +1,6 @@
 package dev.linl33.adventofcode.lib.point;
 
-public record Point3D(int x, int y, int z) implements Point<Point3D> {
+public value record Point3D(int x, int y, int z) implements Point<Point3D> {
   public Point3D(String x, String y, String z) {
     this(Integer.parseInt(x), Integer.parseInt(y), Integer.parseInt(z));
   }
