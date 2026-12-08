@@ -5,7 +5,7 @@ import org.jetbrains.annotations.NotNull;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 
-public record ByteBufferAsCharSequence(ByteBuffer buffer) implements CharSequence {
+public value record ByteBufferAsCharSequence(ByteBuffer buffer) implements CharSequence {
   @Override
   public int length() {
     return buffer.remaining();

@@ -13,9 +13,7 @@ import java.util.function.Consumer;
 public final class VectorIoUtil {
   private static final VectorSpecies<Byte> BYTE_SPECIES = ByteVector.SPECIES_MAX;
 
-  public static void readLines(@NotNull ByteBuffer byteBuffer, @NotNull Consumer<CharSequence> consumer) {
-    var charSequence = new ByteBufferAsCharSequence(byteBuffer);
-
+  public static void readLines(@NotNull final ByteBuffer byteBuffer, @NotNull final Consumer<CharSequence> consumer) {
     var lineStart = byteBuffer.position();
     var lineEnd = byteBuffer.position();
     var limit = byteBuffer.limit();
@@ -28,15 +26,12 @@ public final class VectorIoUtil {
       var vector = ByteVector.fromMemorySegment(BYTE_SPECIES, memSegment, i, byteBuffer.order(), mask);
 
       var newlines = vector.compare(VectorOperators.EQ, newlineVector).toLong();
-      var newlineCount = Long.bitCount(newlines);
-      if (newlineCount != 0) {
+      if (newlines != 0) {
         var last = Long.SIZE - Long.numberOfLeadingZeros(newlines);
         for (int j = Long.numberOfTrailingZeros(newlines); j < last; j++) {
           if ((newlines & (1L << j)) != 0) {
             lineEnd = i + j;
-
-            charSequence.buffer().limit(lineEnd).position(lineStart);
-            consumer.accept(charSequence);
+            consumer.accept(new ByteBufferAsCharSequence(byteBuffer.slice(lineStart, lineEnd - lineStart)));
 
             lineStart = lineEnd + 1;
           }
